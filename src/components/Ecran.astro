@@ -1,0 +1,214 @@
+---
+// Écran de bord de l'accueil : le cycle de mesure rejoué en boucle, avec des trames du bus CAN
+// tirées de spoc.dbc (simulées). Sans animation (prefers-reduced-motion), la scène reste
+// figée sur « en position ».
+const etapes = ['zone atteinte', 'caractérisation', 'raclette', 'déploiement', 'en position', 'maintien', 'repli'];
+---
+<div class="ecran">
+  <div class="texte">
+    <p class="surtitre clair">Équipe SPOKEMON · IMT Mines Alès · pour le CEA</p>
+    <h1>Rien ne bouge tant que la <em>raclette</em> n'a pas dit oui.</h1>
+    <p class="chapo">Le SPOC amène un capteur du CEA face à une paroi, à distance et parallèle à elle. Avant de déployer, il regarde la surface avec deux caméras et la balaie avec une raclette. Quatorze étudiants le construisent, de la mécanique au code.</p>
+    <div class="actions">
+      <a class="btn plein" href="/journal/">Suivre le journal</a>
+      <a class="btn creux sombre" href="/projet/">Voir comment il marche</a>
+    </div>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="barre"><span>mission_manager · mode auto</span><span>état <b id="nom-etat">en position</b></span></div>
+    <svg class="dessin" viewBox="0 0 520 330" role="img" aria-label="Schéma animé : la raclette vérifie l'absence d'obstacle, puis le bras approche le capteur de la paroi">
+      <defs>
+        <pattern id="hachures" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#3A4C78" stroke-width="2"/></pattern>
+      </defs>
+      <rect x="452" y="20" width="30" height="290" fill="url(#hachures)"/>
+      <line x1="452" y1="20" x2="452" y2="310" stroke="#93A0BD" stroke-width="1.5"/>
+      <text x="467" y="14" fill="#93A0BD" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">PAROI</text>
+      <line id="plan" x1="446" y1="60" x2="446" y2="276" stroke="#E3B23C" stroke-dasharray="5 5" stroke-width="1.5" opacity="1"/>
+      <text id="plan-txt" x="440" y="290" fill="#E3B23C" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="end" opacity="0">plan moyen</text>
+
+      <rect x="20" y="268" width="120" height="42" rx="3" fill="#1D3463" stroke="#3A4C78"/>
+      <text x="80" y="294" fill="#93A0BD" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">PORTEUR</text>
+      <rect x="66" y="150" width="28" height="118" fill="#2A3F70" stroke="#4A5E8E"/>
+      <rect x="72" y="120" width="16" height="40" fill="#3A5288"/>
+      <circle cx="80" cy="118" r="9" fill="#13244A" stroke="#E3B23C" stroke-width="2"/>
+
+      <line id="lien1" x1="80" y1="118" x2="308" y2="168" stroke="#C9D3E8" stroke-width="10" stroke-linecap="round"/>
+      <g id="bras" transform="translate(118 0)">
+        <circle cx="190" cy="168" r="9" fill="#13244A" stroke="#E3B23C" stroke-width="2"/>
+        <line x1="190" y1="168" x2="270" y2="168" stroke="#C9D3E8" stroke-width="10" stroke-linecap="round"/>
+        <rect x="270" y="112" width="16" height="112" rx="2" fill="#E3E8F3"/>
+        <rect x="286" y="118" width="22" height="100" rx="2" fill="#7CCB5E"/>
+        <text x="297" y="168" fill="#0B1730" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle" transform="rotate(-90 297 168)">CAPTEUR CEA</text>
+        <g id="rayons" opacity="0">
+          <path d="M310 126 L446 70 L446 150 Z" fill="#E3B23C" fill-opacity=".14" stroke="#E3B23C" stroke-opacity=".5"/>
+          <path d="M310 210 L446 186 L446 266 Z" fill="#E3B23C" fill-opacity=".14" stroke="#E3B23C" stroke-opacity=".5"/>
+        </g>
+        <circle cx="310" cy="126" r="4" fill="#E3B23C"/><circle cx="310" cy="210" r="4" fill="#E3B23C"/>
+        <!-- raclette : portée par le plateau, sortie sur son axe linéaire -->
+        <line id="axe-raclette" x1="308" y1="168" x2="308" y2="168" stroke="#27A9D8" stroke-width="2" stroke-dasharray="3 3"/>
+        <g id="raclette" transform="translate(0 0)" opacity="0">
+          <rect x="306" y="150" width="6" height="36" rx="2" fill="#27A9D8"/>
+        </g>
+      </g>
+      <text id="ras" x="404" y="314" fill="#7CCB5E" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" opacity="0">aucun obstacle</text>
+
+      <g id="cotes" font-family="JetBrains Mono, monospace" font-size="10" fill="#E3B23C" opacity="1">
+        <line x1="426" y1="96" x2="452" y2="96" stroke="#E3B23C"/>
+        <line x1="426" y1="90" x2="426" y2="102" stroke="#E3B23C"/><line x1="452" y1="90" x2="452" y2="102" stroke="#E3B23C"/>
+        <text x="439" y="86" text-anchor="middle">d</text>
+        <text x="414" y="250" text-anchor="end">∥ ± 1°</text>
+      </g>
+      <g id="cibles" fill="none" stroke="#E3B23C" stroke-width="1.5">
+        <circle id="onde1" cx="432" cy="168" r="18" opacity=".8"/>
+        <circle id="onde2" cx="432" cy="168" r="28" opacity=".4"/>
+      </g>
+    </svg>
+    <ol class="etapes" aria-label="Étapes du cycle">
+      {etapes.map((e, i) => <li class={i === 4 ? 'actif' : undefined}>{e}</li>)}
+    </ol>
+    <div class="bus" aria-hidden="true">
+      <div class="titre-bus"><span>bus CAN · 500 kbit/s</span><span>trames simulées d'après spoc.dbc</span></div>
+      <div id="trames"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ecran { background: var(--nuit); color: var(--ecran-fg); border-radius: var(--r-ecran); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .texte { padding: 2.5rem 2.25rem; display: grid; gap: 1.15rem; align-content: center; min-width: 0; }
+  .surtitre.clair { color: var(--or-ink-d); }
+  h1 { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 900; text-transform: uppercase; letter-spacing: .005em; }
+  h1 em { font-style: normal; color: var(--or); }
+  .chapo { color: var(--ecran-muted); font-size: 1.05rem; max-width: 34rem; }
+  .actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+  .btn.sombre { border-color: rgba(232,236,245,.28); color: var(--ecran-fg); }
+  .scene { background: var(--nuit-2); display: grid; grid-template-rows: auto 1fr auto auto; min-width: 0; border-left: 1px solid rgba(232,236,245,.08); }
+  .barre { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; font: 500 .72rem/1.2 var(--f-data); color: var(--ecran-muted); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid rgba(232,236,245,.08); }
+  .barre b { color: var(--or); font-weight: 500; }
+  .dessin { width: 100%; height: auto; display: block; }
+  .etapes { list-style: none; margin: 0; padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .3rem; border-top: 1px solid rgba(232,236,245,.08); counter-reset: e; }
+  .etapes li { counter-increment: e; font: 500 .7rem/1 var(--f-data); color: var(--ecran-muted); padding: .38rem .5rem; border-radius: 4px; border: 1px solid rgba(232,236,245,.1); transition: background-color .3s, color .3s; }
+  .etapes li::before { content: counter(e) " · "; opacity: .6; }
+  .etapes li.actif { background: var(--or); color: var(--nuit); border-color: var(--or); }
+  .bus { font: 400 .72rem/1.55 var(--f-data); color: #8FA3C9; background: var(--nuit-4); padding: .6rem 1rem .7rem; height: 6.6rem; overflow: hidden; border-top: 1px solid rgba(232,236,245,.06); }
+  .bus :global(.l) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bus :global(.id) { color: var(--or); }
+  .bus :global(.nom) { color: #D4DCEC; }
+  .titre-bus { display: flex; justify-content: space-between; gap: 1rem; color: #5E6F93; margin-bottom: .15rem; }
+  @media (max-width: 860px) {
+    .ecran { grid-template-columns: 1fr; }
+    .scene { border-left: 0; border-top: 1px solid rgba(232,236,245,.08); }
+    .texte { padding: 2rem 1.25rem; }
+    .titre-bus span:last-child { display: none; }
+  }
+</style>
+
+<script>
+  const scene = document.getElementById('scene')!;
+  const $ = (id: string) => document.getElementById(id) as unknown as SVGElement & HTMLElement;
+  const bras = $('bras'), lien1 = $('lien1'), axeRac = $('axe-raclette'), raclette = $('raclette'), rayons = $('rayons'), plan = $('plan'), planTxt = $('plan-txt');
+  const ras = $('ras'), cotes = $('cotes'), onde1 = $('onde1'), onde2 = $('onde2'), cibles = $('cibles');
+  const nomEtat = document.getElementById('nom-etat')!;
+  const lis = Array.from(scene.querySelectorAll('.etapes li'));
+  const trames = document.getElementById('trames')!;
+  const noms = ['zone atteinte', 'caractérisation', 'raclette', 'déploiement', 'en position', 'maintien', 'repli'];
+  const durees = [1600, 2600, 4200, 2200, 2400, 2200, 2200];
+  const total = durees.reduce((a, b) => a + b, 0);
+  const DEPLOI = 118, COURSE = 124, BALAI = 46;
+
+  const lisse = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+  const fond = (u: number, a: number, b: number) => lisse((u - a) / (b - a));
+
+  let etapeAffichee = 5;
+  function dessiner(t: number) {
+    let e = 0, debut = 0;
+    while (e < 6 && t >= debut + durees[e]) { debut += durees[e]; e++; }
+    const u = (t - debut) / durees[e];
+    const etape = e + 1;
+
+    let xBras = 0, xRac = 0, yRac = 0, opRac = 0, opRay = 0, opPlan = 0, opRas = 0, opCotes = 0, opCibles = 0;
+    if (etape === 2) { opRay = fond(u, 0, .2) * (1 - fond(u, .8, 1)); opPlan = fond(u, .3, .6); }
+    if (etape >= 3 && etape <= 6) opPlan = 1;
+    if (etape === 3) {
+      opRac = 1;
+      xRac = COURSE * (fond(u, 0, .28) - fond(u, .78, 1));
+      if (u > .28 && u < .76) yRac = BALAI * Math.sin(((u - .28) / .48) * Math.PI * 2);
+      opRas = fond(u, .7, .78);
+    }
+    if (etape === 4) xBras = DEPLOI * fond(u, 0, 1);
+    if (etape === 5 || etape === 6) { xBras = DEPLOI; opCotes = etape === 5 ? fond(u, 0, .2) : 1; opCibles = 1; }
+    if (etape === 7) { xBras = DEPLOI * (1 - fond(u, 0, 1)); opPlan = 1 - fond(u, 0, .4); }
+
+    bras.setAttribute('transform', `translate(${xBras.toFixed(1)} 0)`);
+    lien1.setAttribute('x2', (190 + xBras).toFixed(1));
+    axeRac.setAttribute('x2', (308 + xRac).toFixed(1));
+    raclette.setAttribute('transform', `translate(${xRac.toFixed(1)} ${yRac.toFixed(1)})`);
+    raclette.setAttribute('opacity', opRac.toFixed(2));
+    rayons.setAttribute('opacity', opRay.toFixed(2));
+    plan.setAttribute('opacity', opPlan.toFixed(2));
+    planTxt.setAttribute('opacity', (etape === 2 ? opPlan : 0).toFixed(2));
+    ras.setAttribute('opacity', opRas.toFixed(2));
+    cotes.setAttribute('opacity', opCotes.toFixed(2));
+    cibles.setAttribute('opacity', opCibles.toFixed(2));
+    if (opCibles > 0) {
+      const v = (t % 1600) / 1600, w = ((t + 800) % 1600) / 1600;
+      onde1.setAttribute('r', (12 + 22 * v).toFixed(1)); onde1.setAttribute('opacity', (1 - v).toFixed(2));
+      onde2.setAttribute('r', (12 + 22 * w).toFixed(1)); onde2.setAttribute('opacity', (1 - w).toFixed(2));
+    }
+    if (etape !== etapeAffichee) {
+      etapeAffichee = etape;
+      lis.forEach((li, i) => li.classList.toggle('actif', i === etape - 1));
+      nomEtat.textContent = noms[etape - 1];
+    }
+    return { etape, xBras };
+  }
+
+  // Trames du bus : périodes réelles du DBC ralenties pour être lisibles
+  let n = 0, etatCourant = { etape: 5, xBras: DEPLOI };
+  const hex = (v: number) => '0x' + v.toString(16).toUpperCase().padStart(3, '0');
+  function ligne(id: number, nom: string, txt: string) {
+    const d = document.createElement('div');
+    d.className = 'l';
+    d.innerHTML = `<span class="id">${hex(id)}</span> <span class="nom">${nom}</span> ${txt}`;
+    trames.appendChild(d);
+    while (trames.children.length > 4) trames.removeChild(trames.firstChild!);
+  }
+  const virgule = (x: number, d: number) => x.toFixed(d).replace('.', ',');
+  function tic() {
+    n = (n + 1) % 256;
+    const { etape, xBras } = etatCourant;
+    const actif = etape >= 4 && etape <= 6;
+    const k = xBras / DEPLOI;
+    switch (n % 4) {
+      case 0: ligne(0x010, 'SYNC', `Compteur=${n} Mode=auto`); break;
+      case 1: ligne(0x022, 'POINT_PIVOT_BAS', `Position=${virgule(0.612 * k, 5)} rad Numero=${n}`); break;
+      case 2:
+        if (etape === 3) ligne(0x120, 'ETAT_RACLETTE', `FdC_1=0 Retour_servo=${virgule(1.48 + Math.random() * 0.01, 3)} V Defaut=0`);
+        else ligne(0x103, 'ETAT_PIVOT_HAUT', `Position=${virgule(0.284 * k, 5)} rad Frein_serre=${actif ? 0 : 1}`);
+        break;
+      default: ligne(0x702, 'VIE_VERIN', `Etat=${actif ? 'actif' : 'pret'} Version_dbc=1`);
+    }
+  }
+
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const debutEnPosition = durees.slice(0, 4).reduce((a, b) => a + b, 0) + 1200;
+  etatCourant = dessiner(debutEnPosition);
+  for (let i = 0; i < 4; i++) tic();
+
+  if (!calme) {
+    let visible = true, t0 = performance.now(), dernier = 0;
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(scene);
+    function boucle(now: number) {
+      if (visible && !document.hidden) {
+        const t = (now - t0) % total;
+        etatCourant = dessiner(t);
+        if (now - dernier > 380) { dernier = now; tic(); }
+      } else {
+        t0 += 16;
+      }
+      requestAnimationFrame(boucle);
+    }
+    requestAnimationFrame(boucle);
+  }
+</script>

@@ -1,0 +1,25 @@
+---
+import exigences from '../data/exigences.json';
+const libelle: Record<string, string> = { venir: 'à venir', cours: 'en cours', ok: 'vérifié' };
+---
+<div class="exigences" role="list">
+  {exigences.map((e) => (
+    <div class="exi" role="listitem">
+      <b>{e.exigence}</b>
+      <span class={`statut ${e.statut}`}>{libelle[e.statut]}</span>
+      <span class="preuve">{e.lien ? <a href={e.lien}>{e.preuve}</a> : e.preuve}</span>
+    </div>
+  ))}
+</div>
+<style>
+  .exigences { display: grid; border-top: 1px solid var(--line); }
+  .exi { display: grid; grid-template-columns: minmax(0, 1.5fr) 7.5rem minmax(0, 1.5fr); gap: 1rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  b { font-weight: 600; }
+  .preuve { font-size: .87rem; color: var(--muted); }
+  .preuve a { color: var(--accent-text); }
+  .statut { font: 500 .7rem/1 var(--f-data); text-transform: uppercase; letter-spacing: .06em; padding: .38rem .6rem; border-radius: 999px; white-space: nowrap; justify-self: start; }
+  .venir { color: var(--muted); border: 1px solid var(--line); }
+  .cours { color: var(--elec-t); background: color-mix(in srgb, var(--elec) 15%, transparent); }
+  .ok { color: var(--info-t); background: color-mix(in srgb, var(--info) 20%, transparent); }
+  @media (max-width: 760px) { .exi { grid-template-columns: 1fr; gap: .4rem; } }
+</style>

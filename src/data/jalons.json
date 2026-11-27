@@ -1,0 +1,6 @@
+[
+  { "date": "juin 2026", "titre": "Conception", "texte": "Dossier de conception détaillée rendu.", "etat": "fait" },
+  { "date": "nov. 2026", "titre": "Fabrication", "texte": "Cinq cartes dessinées, protocole écrit, achats lancés.", "etat": "encours" },
+  { "date": "fév. 2027", "titre": "Intégration", "texte": "Cartes, Raspberry Pi et mécanique réunies.", "etat": "avenir" },
+  { "date": "mars 2027", "titre": "Essais", "texte": "Précision mesurée sur banc.", "etat": "avenir" }
+]

@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Exigences from '../components/Exigences.astro';
+import decisions from '../data/decisions.json';
+
+const noms: Record<string, string> = { meca: 'Mécanique', elec: 'Électronique', info: 'Informatique' };
+const tri = [...decisions].sort((a, b) => b.date.localeCompare(a.date));
+const date = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base titre="Pour le jury" description="Les exigences du SPOC avec leur statut et leur preuve, et le carnet des décisions de l'équipe SPOKEMON avec leurs raisons.">
+  <section class="page-titre">
+    <div class="wrap">
+      <p class="surtitre">Pour le jury</p>
+      <h1>Ce qu'on vérifie, ce qu'on a choisi</h1>
+      <p class="chapo">Une exigence n'est cochée que si une preuve existe. Chaque décision porte sa date et sa raison, en une phrase.</p>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-ex">
+    <div class="wrap">
+      <h2 id="t-ex">Exigences et preuves</h2>
+      <Exigences />
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-dec">
+    <div class="wrap">
+      <div class="entete">
+        <h2 id="t-dec">Carnet des décisions</h2>
+        <div class="filtres" role="group" aria-label="Filtrer par pôle">
+          <button type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+          <button type="button" data-filtre="meca" aria-pressed="false">Mécanique</button>
+          <button type="button" data-filtre="elec" aria-pressed="false">Électronique</button>
+          <button type="button" data-filtre="info" aria-pressed="false">Informatique</button>
+        </div>
+      </div>
+      <ol class="carnet" id="carnet">
+        {tri.map((d) => (
+          <li class={`p-${d.pole}`} data-pole={d.pole}>
+            <div class="meta"><time datetime={d.date}>{date(d.date)}</time><span class="p">{noms[d.pole]}</span></div>
+            <p class="dec">{d.decision}</p>
+            <p class="raison">{d.raison}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .filtres { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .filtres button { font: 500 .76rem/1 var(--f-data); text-transform: uppercase; letter-spacing: .05em; padding: .5rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .filtres button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .carnet { list-style: none; margin: 0; padding: 0; display: grid; }
+  .carnet li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 1.5rem; row-gap: .25rem; padding: 1rem 0 1rem 1rem; border-bottom: 1px solid var(--line); border-left: 3px solid var(--c); }
+  .meta { grid-row: span 2; display: grid; gap: .3rem; align-content: start; font: 500 .72rem/1.2 var(--f-data); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .p { color: var(--t); }
+  .dec { font-weight: 600; }
+  .raison { color: var(--muted); font-size: .93rem; }
+  @media (max-width: 640px) { .carnet li { grid-template-columns: 1fr; } .meta { grid-row: auto; display: flex; gap: .7rem; } }
+</style>
+
+<script>
+  const boutons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filtres button'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#carnet li'));
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.filtre!;
+    items.forEach((it) => { it.hidden = id !== 'tout' && it.dataset.pole !== id; });
+    boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>

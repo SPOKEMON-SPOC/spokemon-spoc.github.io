@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Organigramme from '../components/Organigramme.astro';
+---
+<Base titre="L'équipe" description="Quatorze élèves ingénieurs d'IMT Mines Alès, en trois pôles : mécanique, électronique, informatique.">
+  <section class="page-titre">
+    <div class="wrap">
+      <p class="surtitre">L'équipe</p>
+      <h1>Quatorze, trois pôles, un bras</h1>
+      <p class="chapo">Élèves ingénieurs en 3<sup>e</sup> année à IMT Mines Alès, nous portons le SPOC depuis la 1<sup>re</sup> année. Chaque pôle a sa couleur, la même sur tout le site.</p>
+    </div>
+  </section>
+  <section class="bloc">
+    <div class="wrap"><Organigramme logo /></div>
+  </section>
+</Base>

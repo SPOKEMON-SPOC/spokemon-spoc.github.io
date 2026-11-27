@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CarteArticle from '../../components/CarteArticle.astro';
+
+const articles = (await getCollection('journal', ({ data }) => !data.brouillon))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const filtres = [
+  { id: 'tout', texte: 'Tout' },
+  { id: 'meca', texte: 'Mécanique' },
+  { id: 'elec', texte: 'Électronique' },
+  { id: 'info', texte: 'Informatique' },
+  { id: 'casse', texte: 'Ce qui a cassé' },
+];
+---
+<Base titre="Journal de bord" description="Chaque étape franchie par l'équipe SPOKEMON sur le SPOC, datée, y compris ce qui n'a pas marché.">
+  <section class="page-titre">
+    <div class="wrap">
+      <p class="surtitre">Journal de bord</p>
+      <h1>Ce qui avance, ce qui casse</h1>
+      <p class="chapo">Un article par étape franchie, classé par pôle. On y met aussi les erreurs, avec ce qu'elles nous ont appris. <a class="lien" href="/rss.xml">Suivre par flux RSS</a></p>
+    </div>
+  </section>
+  <section class="bloc">
+    <div class="wrap">
+      <div class="filtres" role="group" aria-label="Filtrer par pôle">
+        {filtres.map((f) => <button type="button" data-filtre={f.id} aria-pressed={f.id === 'tout' ? 'true' : 'false'}>{f.texte}</button>)}
+      </div>
+      <div class="liste" id="liste">
+        {articles.map((a) => (
+          <div class="item" data-pole={a.data.pole} data-casse={a.data.casse ? '1' : '0'}><CarteArticle article={a} /></div>
+        ))}
+      </div>
+      <p class="vide" id="vide" hidden>Pas encore d'article pour ce pôle.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .filtres { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .filtres button { font: 500 .78rem/1 var(--f-data); text-transform: uppercase; letter-spacing: .05em; padding: .5rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .filtres button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 2rem 1.5rem; }
+  .vide { color: var(--muted); }
+</style>
+
+<script>
+  const boutons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filtres button'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#liste .item'));
+  const vide = document.getElementById('vide')!;
+  function filtrer(id: string) {
+    let n = 0;
+    items.forEach((it) => {
+      const ok = id === 'tout' || it.dataset.pole === id || (id === 'casse' && it.dataset.casse === '1');
+      it.hidden = !ok; if (ok) n++;
+    });
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtre === id)));
+    vide.hidden = n > 0;
+  }
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.filtre!; filtrer(id);
+    history.replaceState(null, '', id === 'tout' ? location.pathname : '#' + id);
+  }));
+  const depart = location.hash.slice(1);
+  if (boutons.some((b) => b.dataset.filtre === depart)) filtrer(depart);
+</script>

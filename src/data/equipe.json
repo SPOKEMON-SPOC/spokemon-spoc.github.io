@@ -1,0 +1,33 @@
+{
+  "chef": { "prenom": "Tom", "pole": "meca", "role": "Chef de groupe", "photo": "tom", "linkedin": "" },
+  "branches": [
+    {
+      "pole": "info",
+      "responsable": { "prenom": "Quentin", "pole": "info", "role": "Resp. info · achats", "photo": "quentin", "linkedin": "" },
+      "membres": [
+        { "prenom": "Valentin I.", "pole": "info", "role": "", "photo": "valentin-i", "linkedin": "" }
+      ]
+    },
+    {
+      "pole": "elec",
+      "responsable": { "prenom": "Nicolas", "pole": "elec", "role": "Resp. élec", "photo": "nicolas", "linkedin": "" },
+      "membres": [
+        { "prenom": "Raphaël", "pole": "elec", "role": "", "photo": "raphael", "linkedin": "" },
+        { "prenom": "Antoine", "pole": "elec", "role": "", "photo": "antoine", "linkedin": "" },
+        { "prenom": "Marine", "pole": "elec", "role": "", "photo": "marine", "linkedin": "" },
+        { "prenom": "Valentin P.", "pole": "elec", "role": "IVTV", "photo": "valentin-p", "linkedin": "" },
+        { "prenom": "Lucas", "pole": "elec", "role": "", "photo": "lucas", "linkedin": "" }
+      ]
+    },
+    {
+      "pole": "meca",
+      "responsable": { "prenom": "Axel", "pole": "meca", "role": "Resp. méca", "photo": "axel", "linkedin": "" },
+      "membres": [
+        { "prenom": "Thibault", "pole": "meca", "role": "Planning", "photo": "thibault", "linkedin": "" },
+        { "prenom": "Doaa", "pole": "meca", "role": "Banc de test", "photo": "doaa", "linkedin": "" },
+        { "prenom": "Yassine", "pole": "meca", "role": "Comm", "photo": "yassine", "linkedin": "" },
+        { "prenom": "Guillaume", "pole": "meca", "role": "", "photo": "guillaume", "linkedin": "" }
+      ]
+    }
+  ]
+}

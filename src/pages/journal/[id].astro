@@ -1,0 +1,52 @@
+---
+import { existsSync } from 'node:fs';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('journal', ({ data }) => !data.brouillon);
+  return articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+const noms: Record<string, string> = { meca: 'Mécanique', elec: 'Électronique', info: 'Informatique', equipe: 'Équipe' };
+const date = article.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+// Image d'aperçu propre à l'article si `outils/og.py` l'a produite, sinon celle du site
+const og = existsSync(`public/og/${article.id}.png`) ? `/og/${article.id}.png` : '/og/defaut.png';
+---
+<Base titre={article.data.titre} description={article.data.resume} image={og} type="article">
+  <article class={`p-${article.data.pole}`}>
+    <header class="wrap tete">
+      <a class="retour" href="/journal/">Journal de bord</a>
+      <div class="meta"><span class="p">{noms[article.data.pole]}</span>{article.data.casse && <span class="casse">ce qui a cassé</span>}<time datetime={article.data.date.toISOString().slice(0, 10)}>{date}</time></div>
+      <h1>{article.data.titre}</h1>
+      <p class="chapo">{article.data.resume}</p>
+    </header>
+    {article.data.image && (
+      <figure class="wrap illustration"><img src={article.data.image} alt={article.data.imageAlt ?? ''} loading="lazy"></figure>
+    )}
+    <div class="wrap"><div class="corps"><Content /></div></div>
+    <div class="wrap pied"><a class="lien" href="/journal/">Tous les articles</a></div>
+  </article>
+</Base>
+
+<style>
+  .tete { padding-block: 2.75rem 1.25rem; display: grid; gap: .9rem; max-width: 48rem; }
+  .retour { font: 500 .74rem/1 var(--f-data); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); text-decoration: none; }
+  .retour::before { content: "← "; }
+  .meta { display: flex; gap: .7rem; flex-wrap: wrap; font: 500 .74rem/1 var(--f-data); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: .9rem; border-top: 3px solid var(--c); }
+  .p { color: var(--t); }
+  .casse { padding: .2rem .4rem; margin-block: -.2rem; border-radius: 3px; background: color-mix(in srgb, var(--casse) 16%, transparent); color: var(--casse-t); }
+  h1 { font: 900 clamp(2.1rem, 5vw, 3.4rem)/1.02 var(--f-marque); text-transform: uppercase; }
+  .chapo { font-size: 1.12rem; color: var(--muted); }
+  .illustration { margin-block: .5rem 1.5rem; max-width: 48rem; }
+  .illustration img { border-radius: var(--r); background: var(--plaque); }
+  .corps { max-width: 44rem; font-size: 1.05rem; line-height: 1.7; }
+  .corps :global(p) { margin-block: 0 1.1rem; }
+  .corps :global(h2) { font-size: 1.7rem; margin-block: 2rem .8rem; }
+  .corps :global(code) { font-family: var(--f-data); font-size: .9em; background: color-mix(in srgb, var(--fg) 7%, transparent); padding: .1em .3em; border-radius: 3px; }
+  .corps :global(a) { color: var(--accent-text); }
+  .corps :global(table) { border-collapse: collapse; margin-block: 0 1.2rem; font-size: .95rem; display: block; overflow-x: auto; }
+  .corps :global(th), .corps :global(td) { padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
+  .pied { padding-block: 1rem 0; max-width: 48rem; }
+</style>

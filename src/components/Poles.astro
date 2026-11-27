@@ -1,0 +1,47 @@
+<div class="poles">
+  <article class="pole p-meca">
+    <div class="visuel clair"><img src="/img/bras.jpg" alt="Rendu CAO du bras : vérin vertical, deux pivots, plateau porte-capteur" width="738" height="900" loading="lazy"></div>
+    <div class="corps"><span class="etiquette">Mécanique</span><h3>Un vérin, deux pivots</h3><p>Les freins se serrent quand le courant disparaît : sans énergie, le bras ne tombe pas.</p><a class="suite" href="/journal/#meca">Articles mécanique</a></div>
+  </article>
+  <article class="pole p-elec">
+    <div class="visuel noir"><img src="/img/carte-moteur.jpg" alt="Vue 3D de la carte moteur, révision B" width="900" height="542" loading="lazy"></div>
+    <div class="corps"><span class="etiquette">Électronique</span><h3>Cinq cartes, un bus</h3><p>Une carte par axe, une pour la puissance, une pour la raclette. Toutes parlent sur le même bus CAN.</p><a class="suite" href="/journal/#elec">Articles électronique</a></div>
+  </article>
+  <article class="pole p-info">
+    <div class="visuel nuit">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Schéma : l'interface web passe par la Raspberry Pi, reliée aux cinq cartes par le bus CAN">
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#E8ECF5" text-anchor="middle">
+          <rect x="110" y="18" width="100" height="34" rx="4" fill="#13244A" stroke="#7CCB5E"/><text x="160" y="39">interface web</text>
+          <rect x="95" y="82" width="130" height="34" rx="4" fill="#13244A" stroke="#7CCB5E"/><text x="160" y="103">Raspberry Pi · ROS 2</text>
+          <line x1="160" y1="52" x2="160" y2="82" stroke="#7CCB5E"/>
+          <line x1="22" y1="148" x2="298" y2="148" stroke="#E3B23C" stroke-width="2"/>
+          <line x1="160" y1="116" x2="160" y2="148" stroke="#E3B23C"/>
+          <g fill="#13244A" stroke="#27A9D8">
+            <rect x="18" y="158" width="48" height="18" rx="3"/><rect x="78" y="158" width="48" height="18" rx="3"/><rect x="136" y="158" width="48" height="18" rx="3"/><rect x="194" y="158" width="48" height="18" rx="3"/><rect x="252" y="158" width="48" height="18" rx="3"/>
+          </g>
+          <g font-size="8" fill="#93A0BD"><text x="42" y="170">puiss.</text><text x="102" y="170">vérin</text><text x="160" y="170">pivot 1</text><text x="218" y="170">pivot 2</text><text x="276" y="170">raclette</text></g>
+          <text x="160" y="194" fill="#93A0BD" font-size="9">bus CAN · 500 kbit/s</text>
+        </g>
+      </svg>
+    </div>
+    <div class="corps"><span class="etiquette">Informatique</span><h3>Une Pi qui coordonne</h3><p>Elle envoie un point de trajectoire à chaque axe toutes les 20 ms et sert l'interface de l'opérateur.</p><a class="suite" href="/journal/#info">Articles informatique</a></div>
+  </article>
+</div>
+<style>
+  .poles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .pole { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--r); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  .visuel { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; }
+  .visuel.clair { background: var(--plaque); }
+  .visuel.clair img { height: 100%; width: auto; mix-blend-mode: multiply; }
+  .visuel.noir { background: #000; }
+  .visuel.noir img { width: 100%; height: 100%; object-fit: cover; }
+  .visuel.nuit { background: var(--nuit); }
+  .visuel.nuit svg { width: 100%; height: 100%; }
+  .corps { padding: 1.1rem 1.2rem 1.3rem; display: grid; gap: .5rem; align-content: start; }
+  .etiquette { font: 500 .72rem/1 var(--f-data); text-transform: uppercase; letter-spacing: .1em; color: var(--t); }
+  h3 { font: 800 1.5rem/1.05 var(--f-marque); }
+  p { font-size: .93rem; color: var(--muted); }
+  .suite { color: var(--t); font-weight: 600; text-decoration: none; font-size: .9rem; }
+  .suite:hover { text-decoration: underline; }
+  @media (max-width: 860px) { .poles { grid-template-columns: 1fr; } }
+</style>

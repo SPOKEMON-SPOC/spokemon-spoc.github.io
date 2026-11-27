@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Ecran from '../components/Ecran.astro';
+import Frise from '../components/Frise.astro';
+import Exigences from '../components/Exigences.astro';
+import Poles from '../components/Poles.astro';
+import CarteArticle from '../components/CarteArticle.astro';
+import Organigramme from '../components/Organigramme.astro';
+
+const articles = (await getCollection('journal', ({ data }) => !data.brouillon))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const dernier = articles[0];
+---
+<Base titre="SPOKEMON" description="L'équipe SPOKEMON construit le SPOC, un bras à trois axes qui pose un capteur du CEA face à une paroi. Avancement, choix techniques et journal de bord.">
+  <section class="hero"><div class="wrap"><Ecran /></div></section>
+
+  <section class="bloc" aria-labelledby="t-av">
+    <div class="wrap">
+      <div class="entete">
+        <h2 id="t-av">Où en est le projet</h2>
+        {dernier && <a class="lien" href={`/journal/${dernier.id}/`}>Dernier article : {dernier.data.titre}</a>}
+      </div>
+      <Frise />
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-ver">
+    <div class="wrap">
+      <div class="entete">
+        <h2 id="t-ver">Ce qu'on vérifie</h2>
+        <p>Une exigence n'est cochée que si une preuve existe : une mesure, un calcul, un essai. <a class="lien" href="/jury/">Le détail et nos décisions</a></p>
+      </div>
+      <Exigences />
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-int">
+    <div class="wrap">
+      <div class="entete"><h2 id="t-int">Vu de l'intérieur</h2><p>Trois pôles, un seul système. Chaque couleur suit son pôle sur tout le site.</p></div>
+      <Poles />
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-jo">
+    <div class="wrap">
+      <div class="entete"><h2 id="t-jo">Journal de bord</h2><a class="lien" href="/journal/">Tous les articles</a></div>
+      <div class="journal">{articles.slice(0, 3).map((a) => <CarteArticle article={a} />)}</div>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-eq">
+    <div class="wrap">
+      <div class="entete"><h2 id="t-eq">L'équipe</h2><a class="lien" href="/equipe/">Qui fait quoi</a></div>
+      <Organigramme />
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-pa">
+    <div class="wrap">
+      <h2 id="t-pa">Avec</h2>
+      <div class="partenaires">
+        <figure><img src="/img/cea.png" alt="CEA" width="136" height="136"><figcaption>Commanditaire,<br>cahier des charges</figcaption></figure>
+        <figure><img src="/img/imt.png" alt="IMT Mines Alès" width="301" height="168"><figcaption>Projet fil rouge,<br>3<sup>e</sup> année</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero .wrap { padding-block: 1.5rem 0; }
+  .journal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .partenaires { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; }
+  .partenaires figure { margin: 0; display: flex; gap: .9rem; align-items: center; color: var(--muted); font-size: .88rem; }
+  .partenaires img { height: 3.4rem; width: auto; border-radius: 4px; background: #fff; padding: 3px; }
+  @media (max-width: 860px) { .journal { grid-template-columns: 1fr; } }
+</style>

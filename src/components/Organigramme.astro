@@ -1,0 +1,33 @@
+---
+import equipe from '../data/equipe.json';
+import Membre from './Membre.astro';
+const { logo = false } = Astro.props;
+---
+<div class="orga">
+  {logo
+    ? <img class="logo" src="/img/spokemon.png" alt="SPOKEMON" width="858" height="410">
+    : <div class="nom-equipe">SPOKE<i>MON</i></div>}
+  <div class="niveau"><Membre m={equipe.chef} grand /></div>
+  <div class="branches">
+    {equipe.branches.map((b) => (
+      <div class={`branche p-${b.pole}`}>
+        <Membre m={b.responsable} grand />
+        <div class="membres">{b.membres.map((m) => <Membre m={m} />)}</div>
+      </div>
+    ))}
+  </div>
+  <div class="legende"><span class="p-info">Informatique</span><span class="p-elec">Électronique</span><span class="p-meca">Mécanique</span></div>
+</div>
+<style>
+  .orga { display: grid; gap: 1.75rem; justify-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 2rem 1rem 2.25rem; }
+  .nom-equipe { font: 900 clamp(2.4rem, 6vw, 3.8rem)/1 var(--f-marque); letter-spacing: .02em; }
+  .nom-equipe i { font-style: normal; color: var(--accent-text); }
+  .logo { width: min(20rem, 70%); height: auto; }
+  .niveau { display: flex; justify-content: center; }
+  .branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; width: 100%; max-width: 64rem; }
+  .branche { display: grid; gap: 1rem; justify-items: center; align-content: start; padding-top: 1rem; border-top: 2px solid var(--c); }
+  .membres { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.1rem; }
+  .legende { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; font-size: .84rem; color: var(--muted); }
+  .legende span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .35rem; vertical-align: -1px; background: var(--c); }
+  @media (max-width: 760px) { .branches { grid-template-columns: 1fr; } }
+</style>

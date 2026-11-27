@@ -1,0 +1,14 @@
+[
+  { "date": "2026-10-14", "pole": "info", "decision": "Le joystick du pupitre est supprimé.", "raison": "Pupitre simplifié : le déplacement manuel passe par l'interface." },
+  { "date": "2026-10-14", "pole": "info", "decision": "micro-ROS abandonné : chaque carte a son firmware ESP-IDF, et un seul protocole CAN décrit dans un fichier DBC.", "raison": "Le transport CAN de micro-ROS vise le CAN FD ; nos contrôleurs sont en CAN 2.0." },
+  { "date": "2026-11-12", "pole": "elec", "decision": "Les cartes moteur et les drivers vont au plus près des actionneurs.", "raison": "Les câbles moteur, codeur et frein deviennent courts ; seuls le 48 V, le 24 V et le CAN partent de la boîte." },
+  { "date": "2026-11-15", "pole": "elec", "decision": "Le 5 V logique de toutes les cartes arrive par le câble du bus CAN.", "raison": "Pas de câble d'alimentation séparé : le câble du bus, à quatre fils, suffit." },
+  { "date": "2026-11-15", "pole": "elec", "decision": "Les codeurs sont des AS5047D, lus en SPI.", "raison": "Angle absolu dès la mise sous tension." },
+  { "date": "2026-11-16", "pole": "elec", "decision": "Le 48 V et le 24 V partent en bus de la carte de puissance, tous deux coupés par l'arrêt d'urgence.", "raison": "Un seul point de coupure pour toute la puissance." },
+  { "date": "2026-11-16", "pole": "elec", "decision": "Le Wi-Fi des cartes déportées reste coupé.", "raison": "Le bilan du 5 V ne tient pas avec les pointes d'émission de cinq ESP32." },
+  { "date": "2026-11-17", "pole": "elec", "decision": "Une seule carte moteur pour les trois axes.", "raison": "Le frein n'est simplement pas monté sur la carte du vérin : une carte à concevoir, à tester et à garder en rechange." },
+  { "date": "2026-11-18", "pole": "elec", "decision": "Le bus CAN se termine sur la Raspberry Pi et sur la raclette.", "raison": "Le module CAN de la Pi a une résistance de 120 Ω soudée : elle devient un bout du bus." },
+  { "date": "2026-11-27", "pole": "info", "decision": "L'interface de l'opérateur est une page web servie par la Raspberry Pi.", "raison": "Rien à installer sur le poste du CEA, et la même interface sur l'écran embarqué." },
+  { "date": "2026-11-27", "pole": "info", "decision": "La Pi envoie un point de trajectoire à chaque axe toutes les 20 ms, appliqué à un top commun.", "raison": "Les trois axes avancent ensemble, et le top sert de battement de vie : sans lui pendant 100 ms, chaque carte s'arrête seule." },
+  { "date": "2026-11-27", "pole": "info", "decision": "L'arrêt part de deux sources : l'arrêt d'urgence lu par la carte de puissance, et la Pi.", "raison": "Le bouton coupe la puissance sans logiciel ; la trame prévient en plus chaque carte, qui serre son frein." }
+]

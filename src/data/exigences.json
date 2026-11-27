@@ -1,0 +1,8 @@
+[
+  { "exigence": "Distance capteur-paroi tenue à ± 1 mm", "statut": "venir", "preuve": "Essai sur banc, mars 2027" },
+  { "exigence": "Parallélisme tenu à ± 1°", "statut": "venir", "preuve": "Essai sur banc, mars 2027" },
+  { "exigence": "Obstacle détecté avant tout déploiement", "statut": "cours", "preuve": "Carte Raclette rév. N : retour de position du servo lu une fois l'axe en place" },
+  { "exigence": "Chaque axe s'arrête seul si la Raspberry Pi se tait 100 ms", "statut": "cours", "preuve": "Protocole CAN v1 (SYNC et délai de perte) ; firmware des cartes moteur à écrire" },
+  { "exigence": "Bus CAN chargé à moins de 40 %", "statut": "ok", "preuve": "12,7 % au pire cas, calculé sur le protocole v1 ; mesure sur banc à venir", "lien": "/journal/protocole-can-v1/" },
+  { "exigence": "Deux caméras de profondeur sur la Raspberry Pi", "statut": "cours", "preuve": "Une caméra essayée en juin 2026 ; deux à mesurer" }
+]

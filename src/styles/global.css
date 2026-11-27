@@ -1,0 +1,66 @@
+/* Jetons du style (05 - Developpement/Informatique/Site web/STYLE.md, 2026-11-27).
+   Seul endroit où les valeurs sont écrites. */
+:root {
+  --or: #E3B23C; --or-ink: #8A6406; --or-ink-d: #F2CB63;
+  --nuit: #0B1730; --nuit-2: #13244A; --nuit-3: #1D3463; --nuit-4: #081126;
+  --meca: #F2A93B; --meca-ink: #995700; --meca-d: #F7C06A;
+  --elec: #27A9D8; --elec-ink: #0B6A90; --elec-d: #6CCAEC;
+  --info: #7CCB5E; --info-ink: #3B7A21; --info-d: #A2DD8B;
+  --casse: #C2262B; --casse-d: #FF8A8D;
+
+  --bg: #F3F5F9; --surface: #FFFFFF; --fg: #0E1424; --muted: #4F586B; --line: rgba(14,20,36,.12);
+  --accent-text: var(--or-ink); --meca-t: var(--meca-ink); --elec-t: var(--elec-ink); --info-t: var(--info-ink); --casse-t: var(--casse);
+  --plaque: #E9EDF3;
+  --ecran-fg: #E8ECF5; --ecran-muted: #93A0BD;
+
+  --f-marque: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --f-texte: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --r: 6px; --r-ecran: 9px; --wrap: 74rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070F21; --surface: #0F1D3B; --fg: #E8ECF5; --muted: #A3AECA; --line: rgba(232,236,245,.13);
+  --accent-text: var(--or-ink-d); --meca-t: var(--meca-d); --elec-t: var(--elec-d); --info-t: var(--info-d); --casse-t: var(--casse-d);
+  --plaque: #DCE1EA; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #070F21; --surface: #0F1D3B; --fg: #E8ECF5; --muted: #A3AECA; --line: rgba(232,236,245,.13);
+  --accent-text: var(--or-ink-d); --meca-t: var(--meca-d); --elec-t: var(--elec-d); --info-t: var(--info-d); --casse-t: var(--casse-d);
+  --plaque: #DCE1EA; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--f-texte); }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; line-height: 1.08; text-wrap: balance; }
+h1, h2 { font-family: var(--f-marque); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: .01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--f-data); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.evitement { position: absolute; left: -999px; top: 0; background: var(--or); color: var(--nuit); padding: .5rem 1rem; z-index: 50; }
+.evitement:focus { left: 1rem; }
+
+/* Pôles : une classe donne --c (trait) et --t (texte) */
+.p-meca { --c: var(--meca); --t: var(--meca-t); }
+.p-elec { --c: var(--elec); --t: var(--elec-t); }
+.p-info { --c: var(--info); --t: var(--info-t); }
+.p-equipe { --c: var(--or); --t: var(--accent-text); }
+
+.surtitre { font: 500 .74rem/1.4 var(--f-data); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .72rem 1.1rem; border-radius: var(--r); font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+.btn.plein { background: var(--or); color: var(--nuit); }
+.btn.creux { border-color: var(--line); color: var(--fg); }
+.lien { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.lien:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+section.bloc > .wrap { padding-block: 3.25rem 0; display: grid; gap: 1.5rem; }
+.entete { display: flex; justify-content: space-between; align-items: end; gap: .75rem 1.5rem; flex-wrap: wrap; }
+.entete p { color: var(--muted); max-width: 38rem; }
+
+.page-titre .wrap { padding-block: 2.75rem 0; display: grid; gap: .8rem; }
+.page-titre h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900; text-transform: uppercase; }
+.page-titre p.chapo { color: var(--muted); font-size: 1.08rem; max-width: 40rem; }

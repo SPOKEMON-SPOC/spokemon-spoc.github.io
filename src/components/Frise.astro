@@ -1,0 +1,32 @@
+---
+import jalons from '../data/jalons.json';
+const nFaits = jalons.findIndex((j) => j.etat === 'encours');
+const avance = ((nFaits + 0.5) / jalons.length) * 100;
+---
+<div class="frise" style={`--avance:${avance}%`}>
+  {jalons.map((j) => (
+    <div class={`jalon ${j.etat}`}>
+      <span class="date">{j.date}</span>
+      <h3>{j.titre}</h3>
+      <p>{j.texte}</p>
+      {j.etat === 'encours' && <span class="sr">étape en cours</span>}
+    </div>
+  ))}
+</div>
+<style>
+  .frise { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+  .frise::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--line); }
+  .frise::after { content: ""; position: absolute; left: 0; width: var(--avance); top: 7px; height: 2px; background: var(--or); }
+  .jalon { position: relative; padding-top: 1.6rem; padding-right: 1rem; display: grid; gap: .2rem; align-content: start; min-width: 0; }
+  .jalon::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); z-index: 1; }
+  .jalon.fait::before { background: var(--or); border-color: var(--or); }
+  .jalon.encours::before { border-color: var(--or); box-shadow: 0 0 0 5px color-mix(in srgb, var(--or) 28%, transparent); }
+  .date { font: 500 .72rem/1.2 var(--f-data); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  h3 { font: 800 1.4rem/1.1 var(--f-marque); }
+  .encours h3 { color: var(--accent-text); }
+  p { font-size: .88rem; color: var(--muted); }
+  @media (max-width: 760px) {
+    .frise { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
+    .frise::before, .frise::after { display: none; }
+  }
+</style>

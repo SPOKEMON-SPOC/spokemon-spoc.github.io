@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Poles from '../components/Poles.astro';
+
+const cycle = [
+  ['Zone atteinte', "Le porteur du CEA amène le SPOC devant la paroi et le signale."],
+  ['Caractérisation', 'Deux caméras de profondeur mesurent le plan moyen de la paroi, sa distance et son orientation.'],
+  ['Raclette', "Elle balaie l'espace devant le capteur. Si son servo bute, il y a un obstacle : rien ne se déploie."],
+  ['Déploiement', 'Le vérin et les deux pivots amènent le capteur à sa consigne, les trois axes ensemble.'],
+  ['En position', 'Le SPOC prévient le CEA, qui lance sa propre mesure.'],
+  ['Maintien', 'Le capteur tient sa position jusqu\'au signal « mesure terminée ».'],
+  ['Repli', 'Retour en position de sécurité, prêt pour le déplacement suivant.'],
+];
+---
+<Base titre="Le projet" description="Le SPOC pose un capteur du CEA face à une paroi, à distance et parallèle à elle. Le besoin, le cycle de mesure et l'architecture.">
+  <section class="page-titre">
+    <div class="wrap">
+      <p class="surtitre">Le projet SPOC</p>
+      <h1>Un capteur, une paroi, et rien entre les deux</h1>
+      <p class="chapo">Pour mesurer une paroi, le CEA doit y tenir un capteur à distance fixe et bien parallèle. Le SPOC fait ce geste à la place d'une main : il regarde la surface, vérifie que la voie est libre, déploie le capteur et le tient le temps de la mesure. Il ne mesure rien lui-même ; il donne au CEA la position exacte du capteur pendant la sienne.</p>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-cycle">
+    <div class="wrap">
+      <h2 id="t-cycle">Un cycle de mesure</h2>
+      <ol class="cycle">
+        {cycle.map(([titre, texte]) => <li><b>{titre}</b><span>{texte}</span></li>)}
+      </ol>
+      <p class="note">Le porteur et le SPOC ne se parlent pas directement : les signaux passent par l'opérateur, ou par une API mise à disposition du CEA.</p>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-chiffres">
+    <div class="wrap">
+      <h2 id="t-chiffres">En chiffres</h2>
+      <dl class="chiffres">
+        <div><dt>± 1 mm</dt><dd>distance capteur-paroi visée</dd></div>
+        <div><dt>± 1°</dt><dd>parallélisme visé</dd></div>
+        <div><dt>3</dt><dd>axes : un vérin, deux pivots</dd></div>
+        <div><dt>5</dt><dd>cartes ESP32 sur un bus CAN</dd></div>
+        <div><dt>20 ms</dt><dd>entre deux points de trajectoire</dd></div>
+        <div><dt>100 ms</dt><dd>de silence suffisent pour qu'un axe s'arrête seul</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="t-int">
+    <div class="wrap">
+      <div class="entete"><h2 id="t-int">Comment il est fait</h2><p>Ce qui est vérifié et pourquoi nous avons choisi ainsi : <a class="lien" href="/jury/">exigences et décisions</a>.</p></div>
+      <Poles />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cycle { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem 1.5rem; counter-reset: c; }
+  .cycle li { counter-increment: c; border-top: 1px solid var(--line); padding-top: .8rem; display: grid; gap: .3rem; font-size: .92rem; color: var(--muted); }
+  .cycle li::before { content: counter(c, decimal-leading-zero); font: 500 .8rem/1 var(--f-data); color: var(--accent-text); }
+  .cycle b { color: var(--fg); font: 800 1.3rem/1.1 var(--f-marque); }
+  .note { color: var(--muted); font-size: .9rem; max-width: 44rem; }
+  .chiffres { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .chiffres div { background: var(--surface); padding: 1.2rem; display: grid; gap: .3rem; align-content: start; }
+  .chiffres dt { font: 800 2.2rem/1 var(--f-marque); font-variant-numeric: tabular-nums; }
+  .chiffres dd { margin: 0; font-size: .86rem; color: var(--muted); }
+</style>
